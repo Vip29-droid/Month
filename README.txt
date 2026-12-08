@@ -1,4 +1,6 @@
-MONTHSARY WEBSITE - HOW TO USE
+MONTHSARY WEBSITE - ALREADY FILLED IN (date, photos, message, name)
+To change anything later, edit config.js. Photos are in the photos folder.
+
 
 1) EDIT config.js (open it with Notepad)
    - date: the exact day you became a couple, as YEAR-MONTH-DAY (example 2026-02-14)
