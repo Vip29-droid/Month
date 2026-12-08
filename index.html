@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello, Baby</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="stage"><main class="card rise" id="card">
+  <span class="pill">Monthsary</span>
+  <h1 id="title"></h1>
+  <p class="sub" id="question"></p>
+  <form id="f" novalidate>
+    <label for="d">Our monthsary date</label>
+    <input type="date" id="d" required>
+    <p id="msg" role="alert"></p>
+    <button type="submit" id="go"></button>
+  </form>
+</main></div>
+<script src="config.js"></script><script src="site.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+$('title').append('Hello, ');
+var em = document.createElement('em'); em.textContent = CONFIG.nickname; $('title').append(em);
+$('question').textContent = CONFIG.question;
+$('go').textContent = CONFIG.button;
+var tries = 0;
+$('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = $('d').value, card = $('card');
+  if (v === CONFIG.date) {
+    try { sessionStorage.setItem('unlocked', '1'); } catch (err) {}
+    card.classList.add('leave');
+    setTimeout(function () { location.href = 'monthsary.html#ok'; }, 450);
+    return;
+  }
+  tries++;
+  $('msg').textContent = !v ? 'Pick a date first, ' + CONFIG.nickname + '.' : CONFIG.wrong + (tries >= 3 && CONFIG.hint ? ' ' + CONFIG.hint : '');
+  card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+});
+</script>
+</body></html>

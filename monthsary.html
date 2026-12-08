@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Monthsary</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var ok = location.hash === '#ok';
+  try { ok = ok || sessionStorage.getItem('unlocked') === '1'; } catch (e) {}
+  if (!ok) location.replace('index.html');
+})();
+</script></head>
+<body>
+<div class="wrap">
+  <section class="hero rise"><span class="pill">Monthsary</span><h1 id="title"></h1><p class="sub" id="subtitle"></p></section>
+  <section class="grid rise">
+    <figure><img data-photo="1" alt="Our photo 1"><figcaption></figcaption></figure>
+    <figure><img data-photo="2" alt="Our photo 2"><figcaption></figcaption></figure>
+    <figure><img data-photo="3" alt="Our photo 3"><figcaption></figcaption></figure>
+    <figure><img data-photo="4" alt="Our photo 4"><figcaption></figcaption></figure>
+  </section>
+  <section class="letter rise"><h2 id="mt"></h2><p id="text"></p><p class="sign" id="sign"></p></section>
+</div>
+<script src="config.js"></script><script src="site.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+$('title').append('Happy ' + CONFIG.monthNumber + ' Monthsary, ');
+var em = document.createElement('em'); em.textContent = CONFIG.nickname; $('title').append(em);
+$('subtitle').textContent = CONFIG.subtitle;
+$('mt').textContent = CONFIG.messageTitle;
+$('text').textContent = CONFIG.message;
+$('sign').textContent = CONFIG.signature;
+document.querySelectorAll('figcaption').forEach(function (c, i) { c.textContent = CONFIG.captions[i] || ''; });
+</script>
+</body></html>
